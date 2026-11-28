@@ -7,7 +7,7 @@
 <title>Use tes mots</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Silkscreen&family=Inter:wght@400;600;800&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Silkscreen&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;800&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
    USE TES MOTS : style « pixel / bento »
@@ -21,7 +21,8 @@
   --accent:var(--violet);
   --display:'Pixelify Sans', 'Silkscreen', monospace;
   --label:'Silkscreen', 'Pixelify Sans', monospace;
-  --texte:'Inter', system-ui, -apple-system, sans-serif;
+  --texte:'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+  --blanc:#FFFFFF;
   --rayon:26px;
 }
 /* une couleur par mode */
@@ -306,6 +307,43 @@ input,textarea,select{font:inherit;color:inherit}
   .vote-grid{grid-template-columns:1fr}
   .accueil{grid-template-columns:1fr}
 }
+
+/* =====================================================================
+   LISIBILITÉ : la police pixel ne sert qu'aux grands titres et chiffres.
+   Tout ce qui se lit passe en Space Grotesk. Les réponses des joueurs
+   sont dans des cadres blancs, texte noir.
+   ===================================================================== */
+.consigne,.carte-trou,.legende-video,.journal .titre,.pastille,.res-auteur,.ligne-score,.final .sous,
+.accueil .deco p,.tel .consigneJ,.tel .phraseJ,.tel .qJ b,.tel .questionJ,.tel .entete,.final .gagnant{font-family:var(--texte)}
+.consigne{font-weight:700;letter-spacing:-.01em}
+.carte-trou{font-weight:700;letter-spacing:-.015em;line-height:1.25}
+.ligne-score{font-weight:700}
+.final .gagnant{letter-spacing:-.02em}
+.tel .consigneJ{letter-spacing:-.01em}
+.tel .phraseJ,.tel .qJ b{font-weight:700}
+
+/* cadre blanc = réponse d'un joueur */
+.carte-trou .rempli{background:var(--blanc);color:var(--noir);border:3px solid var(--noir);border-radius:.25em;padding:.02em .3em;
+  box-shadow:0 .12em 0 var(--noir)}
+.legende-video{background:var(--blanc);color:var(--noir);font-family:var(--texte);font-weight:700;border:4px solid var(--accent);letter-spacing:-.01em}
+.journal .titre{font-weight:700;letter-spacing:-.02em}
+.liste-choix li{background:var(--blanc);color:var(--noir);border:3px solid var(--noir)}
+.resultats li{background:var(--blanc);color:var(--noir);opacity:.15}
+.resultats li.vu{opacity:1}
+.resultats li.top.vu{background:var(--blanc);box-shadow:0 0 0 6px var(--accent);transform:scale(1.03)}
+.res-texte b,.resultats li.top .res-texte b{background:var(--accent);color:var(--noir);border-radius:8px;padding:0 .3em;min-width:1.5em;text-align:center}
+.res-info .pts,.resultats li.top .pts{color:var(--noir);background:var(--accent);border-radius:8px;padding:0 .3em;font-size:1.1em}
+.res-votes em{color:#6B7785}
+.res-auteur{display:flex;align-items:center;gap:8px;color:var(--noir);font-weight:700}
+.res-auteur i{width:16px;height:16px;border-radius:4px;display:inline-block}
+.tel .envoye{background:var(--blanc);color:var(--noir);border:3px solid var(--accent)}
+.choixJ button{background:var(--blanc);color:var(--noir);border-color:var(--noir)}
+.choixJ button:disabled{opacity:.3}
+.choixJ button small{color:#6B7785}
+.tel textarea,.tel .formJ input{background:var(--blanc);color:var(--noir);border-color:var(--noir)}
+.tel textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}
+.scene-wrap:has(.numero-rep){padding-left:clamp(120px,12vw,210px)}
+.carte-trou .rempli{display:inline-block;max-width:100%;vertical-align:baseline;margin:.1em 0}
 </style>
 </head>
 <body>
@@ -1116,7 +1154,7 @@ function hote() {
               <div class="res-texte"><b>${numero(c)}</b>${esc(c.texte)}</div>
               <div class="res-info">
                 <span class="res-votes">${votants.length ? votants.map(j => `<i title="${esc(j.nom)}" style="background:${j.couleur}"></i>`).join('') : '<em>aucun vote</em>'}</span>
-                <span class="res-auteur" style="color:${auteur.couleur}">${esc(auteur.nom)}</span>
+                <span class="res-auteur"><i style="background:${auteur.couleur}"></i>${esc(auteur.nom)}</span>
                 <span class="pts">+${votants.length * POINTS_VOTE * mult()}</span>
               </div></li>`; }).join('')}</ol>
         </div>
